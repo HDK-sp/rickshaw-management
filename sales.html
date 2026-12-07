@@ -166,12 +166,14 @@
 
 /* HODY already provides the page header and outer content width. */
 html.embedded .hero,html.embedded #hody-linkbar{display:none}
-html.embedded,html.embedded body{margin:0;padding:0;background:transparent;min-height:0}
+html.embedded,html.embedded body{overflow:hidden;margin:0;padding:0;background:transparent;min-height:0}
 html.embedded .wrap{max-width:none;width:100%}
 html.embedded main.wrap{max-width:none;width:100%;margin:0;padding:0}
 html.embedded .panel{border-radius:17px;box-shadow:none;border-color:#dce6e9}
 html.embedded .section{padding:21px}
 html.embedded .footer{margin-bottom:8px}
+
+:root{--navy:#153a49;--blue:#205c58;--green:#147e69;--paper:#f2f6f7;--line:#dce6e9;--muted:#637887}.panel{border-radius:18px;box-shadow:none;border-color:var(--line)}.section{padding:22px 20px}.n{background:linear-gradient(120deg,#153a49,#205c58)}.result{background:linear-gradient(120deg,#153a49,#205c58);color:white;border-radius:16px}.result small,.result .muted{color:#c4dad6}button.primary{background:linear-gradient(120deg,#153a49,#205c58)}.inputwrap:focus-within{border-color:#147e69;box-shadow:0 0 0 3px #147e6914}
 </style>
 </head>
 <body><div id="hody-linkbar"><a href="./">← HODYへ戻る</a><span id="hody-import-status"></span></div>
@@ -472,7 +474,7 @@ html.embedded .footer{margin-bottom:8px}
     }finally{hodyApplying=false;window.parent.postMessage({type:'sales-imported',day},location.origin);}
   });
   document.addEventListener('input',hodyEmit);document.addEventListener('change',hodyEmit);document.addEventListener('click',e=>{if(e.target.closest('button'))queueMicrotask(hodyEmit)});
-  if(embedded){let lastHeight=0;const resize=()=>{const height=Math.ceil(document.body.getBoundingClientRect().height)+1;if(Math.abs(height-lastHeight)>1){lastHeight=height;window.parent.postMessage({type:'sales-height',height},location.origin);}};new ResizeObserver(resize).observe(document.body);window.addEventListener('load',resize);resize();window.parent.postMessage({type:'sales-ready'},location.origin);}
+  if(embedded){let lastHeight=0;const resize=()=>{const height=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+40;if(Math.abs(height-lastHeight)>1){lastHeight=height;window.parent.postMessage({type:'sales-height',height},location.origin);}};new ResizeObserver(resize).observe(document.body);window.addEventListener('load',resize);resize();window.parent.postMessage({type:'sales-ready'},location.origin);}
 
 })();
 </script>
