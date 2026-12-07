@@ -1,5 +1,5 @@
 import {sheetChoices,sheetCourses} from './sheet-choices.js';
-import {mountGoogleSync} from './google-sync.js?v=010';
+import {mountGoogleSync} from './google-sync.js?v=011';
 import {courses,prices,number,billable,quote,amounts,duration,attendance,aggregate,migrate,validateBackup,salesPayload} from './core.js';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'¥'+new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}).format(n||0),fmt=n=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}).format(n||0),hm=n=>`${Math.floor(n/60)}時間${Math.round(n%60)}分`,today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`},now=()=>new Date().toTimeString().slice(0,5);
