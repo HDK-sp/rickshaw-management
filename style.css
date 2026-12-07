@@ -28,3 +28,5 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;pa
 #wrap-rate{display:none}.dailySyncCard{border:1px solid #bcd9ca;background:#f1f8f4}.dailySyncCard #googleSyncSend{font-size:16px;min-height:60px;margin:4px 0 8px}.dailySyncCard summary{font-size:12px;color:var(--muted);cursor:pointer}.dailySyncCard #googleSyncStatus{font-size:12px;margin:6px 0 12px}
 
 .personalRecord{margin-top:20px;border-top:1px solid #e0ebe7;padding-top:12px}.personalRecord>summary{cursor:pointer;font-size:13px;color:#205c58;font-weight:700}.personalRecord[open]>summary{margin-bottom:12px}
+
+.salesImport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.salesImport>div{min-width:0}.salesImport>button{margin:0;justify-self:end;white-space:normal;line-height:1.5}.salesImport p{overflow-wrap:anywhere}@media(max-width:540px){.salesImport{padding:14px;gap:10px}.salesImport b{font-size:12px}.salesImport p{font-size:11px}.salesImport>button{width:116px;max-width:116px;padding:10px 8px;font-size:11px;min-height:46px}}
