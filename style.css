@@ -34,3 +34,5 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;pa
 #salesFrame{min-height:0}
 
 .billingDetails{padding:0;border-radius:18px;margin:16px 0}.billingDetails>summary{padding:21px;font-size:16px;font-weight:750;color:#205c58;line-height:1.6}.billingDetails[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+
+#personalBillingSlot{margin-top:24px}#personalBillingSlot .billingDetails{margin:0;background:#f6faf8}#personalBillingSlot .foldContent{padding:4px 20px 24px}#personalBillingSlot #billingFormFields>div{margin-bottom:20px}
