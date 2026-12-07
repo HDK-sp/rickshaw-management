@@ -32,3 +32,5 @@ header{display:flex;justify-content:space-between;align-items:center;gap:18px;pa
 .salesImport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.salesImport>div{min-width:0}.salesImport>button{margin:0;justify-self:end;white-space:normal;line-height:1.5}.salesImport p{overflow-wrap:anywhere}@media(max-width:540px){.salesImport{padding:14px;gap:10px}.salesImport b{font-size:12px}.salesImport p{font-size:11px}.salesImport>button{width:116px;max-width:116px;padding:10px 8px;font-size:11px;min-height:46px}}
 
 #salesFrame{min-height:0}
+
+.billingDetails{padding:0;border-radius:18px;margin:16px 0}.billingDetails>summary{padding:21px;font-size:16px;font-weight:750;color:#205c58;line-height:1.6}.billingDetails[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
