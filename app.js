@@ -76,3 +76,5 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch
 function watchSalesHeight(frame){const doc=frame.contentDocument;if(!doc)return;const main=doc.querySelector('main');if(!main)return;let queued=false;const fit=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;const rect=main.getBoundingClientRect(),height=Math.ceil(rect.height+Math.max(0,rect.top)+40);if(height>100)frame.style.height=Math.max(600,height)+'px';});};frame._sizeObserver?.disconnect();frame._sizeObserver=new ResizeObserver(fit);frame._sizeObserver.observe(main);doc.addEventListener('toggle',fit,true);doc.addEventListener('input',fit,true);doc.fonts?.ready.then(fit);fit();}
 
 setInterval(()=>{if(ready&&view==='home')renderHome()},60000);
+
+const bottomNav=document.querySelector('nav[aria-label="メインメニュー"]');const syncNavHeight=()=>document.documentElement.style.setProperty('--bottom-nav-height',Math.ceil(bottomNav.getBoundingClientRect().height)+'px');new ResizeObserver(syncNavHeight).observe(bottomNav);window.addEventListener('resize',syncNavHeight);syncNavHeight();
