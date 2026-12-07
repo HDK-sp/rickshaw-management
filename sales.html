@@ -176,11 +176,12 @@ html.embedded .footer{margin-bottom:8px}
 :root{--navy:#153a49;--blue:#205c58;--green:#147e69;--paper:#f2f6f7;--line:#dce6e9;--muted:#637887}.panel{border-radius:18px;box-shadow:none;border-color:var(--line)}.section{padding:22px 20px}.n{background:linear-gradient(120deg,#153a49,#205c58)}.result{background:linear-gradient(120deg,#153a49,#205c58);color:white;border-radius:16px}.result small,.result .muted{color:#c4dad6}button.primary{background:linear-gradient(120deg,#153a49,#205c58)}.inputwrap:focus-within{border-color:#147e69;box-shadow:0 0 0 3px #147e6914}
 
 .result .cap{color:#c4dad6}.result .number,.result .direction{color:#fff}.report-edit-fields>summary{cursor:pointer;padding:10px 0;font-size:12px;color:#386253}.report-edit-fields[open]{margin-bottom:16px}.report-edit-note{font-size:11px}.rate-settings[hidden],#sample[hidden]{display:none!important}
+.settlementCalculation>summary{padding:21px;cursor:pointer;font-size:16px;font-weight:750;color:#205c58}.settlementCalculation[open]>summary{border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body><div id="hody-linkbar"><a href="./">← HODYへ戻る</a><span id="hody-import-status"></span></div>
 <header class="hero"><div class="wrap"><h1 class="brand-heading"><img class="brand-logo" src="./logo.png" alt="人力車 売上精算・売上報告ツール"></h1></div></header>
-<main class="wrap"><div class="panel">
+<main class="wrap"><details class="panel settlementCalculation"><summary>精算計算</summary><div class="calculationBody">
   <section class="section rate-settings" hidden aria-label="俥夫の取り分設定">
     <details id="rate-details">
       <summary class="accordion-trigger"><span class="trigger-label">俥夫の取り分 <span class="current-rate" id="current-rate">5割（50%）</span></span><span class="chevron" aria-hidden="true">▼</span></summary>
@@ -228,7 +229,7 @@ html.embedded .footer{margin-bottom:8px}
   </section>
   <section class="section"><h2 class="step"><span class="n">3</span><span id="split-label">取り分（50：50）</span></h2><div class="statrow"><div class="stat mine"><div class="label">個人の取り分</div><div class="value" id="mine">0円</div><div class="extra"><span id="mine-label">総売上の50% − 手数料</span></div></div><div class="stat"><div class="label">会社の取り分</div><div class="value" id="company">0円</div><div class="extra"><span id="company-label">総売上の50% ＋ 手数料</span></div></div></div><div class="fee"><span>決済手数料（クレカ売上 × <b>4%</b>）</span><strong id="fee">0円</strong></div></section>
   <section class="section"><h2 class="step"><span class="n">4</span>最終精算</h2><div class="result" id="result"><div class="cap">最終精算額</div><div class="number" id="transfer">0円</div><div class="direction" id="direction">金額を入力してください</div></div><div class="actions"><button class="primary" id="copy" type="button">精算結果をコピー</button><button class="secondary" id="sample" type="button" hidden>入力例を表示（34,800円）</button><button class="secondary" id="clear" type="button">すべてクリア</button></div><div class="toast" id="toast" role="status" aria-live="polite"></div></section>
-</div>
+</div></details>
   <section class="panel report-panel" aria-labelledby="report-title">
     <div class="section">
       <h2 class="step" id="report-title"><span class="n">＋</span>売上報告</h2>
